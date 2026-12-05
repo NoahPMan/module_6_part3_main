@@ -48,7 +48,7 @@ jobs:
         uses: docker/login-action@v3
         with:
           registry: ${{ env.REGISTRY }}
-          username: ${{ github.repository_owner }}
+          username: noahpman
           password: ${{ secrets.CR_PAT }}
 
       - name: Set up Docker Buildx
@@ -62,8 +62,8 @@ jobs:
           context: ./${{ matrix.service }}
           push: true
           tags: |
-            ${{ env.REGISTRY }}/${{ github.repository_owner }}/${{ github.event.repository.name }}-${{ matrix.service }}:latest
-            ${{ env.REGISTRY }}/${{ github.repository_owner }}/${{ github.event.repository.name }}-${{ matrix.service }}:${{ github.sha }}
+            ${{ env.REGISTRY }}/noahpman/${{ github.event.repository.name }}-${{ matrix.service }}:latest
+            ${{ env.REGISTRY }}/noahpman/${{ github.event.repository.name }}-${{ matrix.service }}:${{ github.sha }}
           provenance: false
           sbom: false
 
@@ -81,7 +81,7 @@ jobs:
         shell: bash
         env:
           REGISTRY: ${{ env.REGISTRY }}
-          OWNER: ${{ github.repository_owner }}
+          OWNER: noahpman
           APP_REPO: ${{ github.event.repository.name }}
           GITOPS_REPO: ${{ secrets.GITOPS_REPO }}   # e.g., "yourname/your-gitops-repo"
           GIT_TOKEN: ${{ secrets.GITOPS_PAT }}      # PAT with repo scope
